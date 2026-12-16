@@ -1,0 +1,68 @@
+### git worktree list
+C:/Users/pc/ticketrush-runs/dina/ticketrush      dd3eee5 [main]
+C:/Users/pc/ticketrush-runs/dina/wt-early-access ed11ea5 [feature/early-access]
+C:/Users/pc/ticketrush-runs/dina/wt-hotfix       4e889e3 [hotfix/price]
+C:/Users/pc/ticketrush-runs/dina/wt-review       333297c [review/noa-refund]
+C:/Users/pc/ticketrush-runs/dina/wt-waitlist     ea732e3 [feature/waitlist]
+
+### git branch -a -vv
++ feature/early-access      ed11ea5 (C:/Users/pc/ticketrush-runs/dina/wt-early-access) feat(pricing): raise club member ticket limit from 4 to 6
++ feature/waitlist          ea732e3 (C:/Users/pc/ticketrush-runs/dina/wt-waitlist) test(waitlist): cover cleanup, duplicates, invalid emails and immutability
++ hotfix/price              4e889e3 (C:/Users/pc/ticketrush-runs/dina/wt-hotfix) Revert "perf: faster price formatting"
+* main                      dd3eee5 [origin/main: ahead 15] merge: release waitlist sign-up
++ review/noa-refund         333297c (C:/Users/pc/ticketrush-runs/dina/wt-review) [origin/noa/refund: ahead 1] review: noa/refund not ready - refund includes the service fee
+  remotes/origin/HEAD       -> origin/main
+  remotes/origin/dana/promo 7ba2094 test: add student discount tests
+  remotes/origin/main       155473a Restore exercise state: undo student revert of "perf: faster price formatting"
+  remotes/origin/noa/refund e50109b test: refund tests
+  remotes/origin/ruth/fixes 0059fff wip: try new fonts
+
+### git log --graph --oneline --all -n 80
+*   dd3eee5 (HEAD -> main, tag: v1.1) merge: release waitlist sign-up
+|\  
+| * ea732e3 (feature/waitlist) test(waitlist): cover cleanup, duplicates, invalid emails and immutability
+| * 2a1fa53 feat(waitlist): add joinWaitlist - cleans email, skips invalid and duplicate addresses
+* |   0491e4d merge: release early access with student promo
+|\ \  
+| * | ed11ea5 (feature/early-access) feat(pricing): raise club member ticket limit from 4 to 6
+| * | 547cac6 test(promo): update student tests to final signature calcTotal(qty, isMember, isStudent)
+| * |   3fbd32c merge: combine Dana's student promo with early access - only the bigger discount applies
+| |\ \  
+| | * | 7ba2094 (origin/dana/promo) test: add student discount tests
+| | * | 6738be0 feat: student discount (15%)
+| * | | 70c3cff test(pricing): cover member discount, ticket limits and invalid quantities
+| * | | 6cfb5d5 feat(pricing): early access - 20% member discount on ticket price, max 4 tickets, null for invalid quantity
+| |/ /  
+* | | 3e045ba security: stop tracking js/config.js with the payment API key, add config.example.js
+* | | 6c72a21 fix: correct concert date in events.js
+| |/  
+|/|   
+* |   19892b5 merge: hotfix/price - restore correct price display (revert broken perf commit)
+|\ \  
+| |/  
+|/|   
+| * 4e889e3 (hotfix/price) Revert "perf: faster price formatting"
+|/  
+| * 333297c (review/noa-refund) review: noa/refund not ready - refund includes the service fee
+| * e50109b (origin/noa/refund) test: refund tests
+| * 26772aa feat: refund calculation for cancelled orders
+|/  
+| * 0059fff (origin/ruth/fixes) wip: try new fonts
+| * 2faf6d7 debug: dump state to console
+| * 9198b92 WIP: try removing ticket limits
+| * 0bbfd13 fix: correct concert date in events.js
+| * 1bf9384 WIP: new checkout flow (do not merge)
+|/  
+* 155473a (origin/main, origin/HEAD) Restore exercise state: undo student revert of "perf: faster price formatting"
+* 3b12a93 Revert "perf: faster price formatting"
+* 6e5b25d feat: friendlier message for empty quantity
+* 9119fe2 fix: typo in hero heading
+* a61f4ad feat: add footer with links
+* 73924c4 perf: faster price formatting
+* 03bd4dd docs: update artist lineup text
+* c44fbf8 feat: add early-access promo banner
+* 62f48b5 (tag: v1.0) feat: purchase page UI
+* f4c58bc feat: payment provider config
+* 2cc7e97 feat: event details data
+* 8a944f6 feat: ticket price calculation with tests
+* ed1b1e9 Initial commit: project skeleton and exercise tooling
